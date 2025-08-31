@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Counter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full text-center space-y-6 transform transition-all duration-300 hover:scale-105">
+        <h1 class="text-4xl font-extrabold text-gray-800">Counter</h1>
+        
+        <div class="flex items-center justify-center">
+            <div id="counter-display" class="text-7xl font-bold text-blue-600">0</div>
+        </div>
+
+        <div class="flex justify-center space-x-6">
+            <button id="decrement-btn" class="w-16 h-16 bg-red-500 text-white text-4xl font-bold rounded-full shadow-lg transform transition-transform duration-200 hover:scale-110 active:scale-95">
+                -
+            </button>
+            <button id="reset-btn" class="px-8 py-3 bg-gray-400 text-white font-semibold rounded-full shadow-lg transform transition-transform duration-200 hover:scale-105 active:scale-95">
+                Reset
+            </button>
+            <button id="increment-btn" class="w-16 h-16 bg-green-500 text-white text-4xl font-bold rounded-full shadow-lg transform transition-transform duration-200 hover:scale-110 active:scale-95">
+                +
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const counterDisplay = document.getElementById('counter-display');
+        const decrementBtn = document.getElementById('decrement-btn');
+        const incrementBtn = document.getElementById('increment-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        let count = 0;
+
+    
+        function updateDisplay() {
+            counterDisplay.textContent = count;
+        }
+
+        decrementBtn.addEventListener('click', () => {
+            count--;
+            updateDisplay();
+        });
+
+        incrementBtn.addEventListener('click', () => {
+            count++;
+            updateDisplay();
+        });
+
+
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            updateDisplay();
+        });
+    </script>
+
+</body>
+</html>
